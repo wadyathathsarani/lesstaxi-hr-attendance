@@ -94,6 +94,7 @@ export async function apiRequest(endpoint, options = {}) {
   return data;
 }
 
+// Auth API
 export async function loginApi(email, password) {
   return apiRequest('/auth/login', {
     method: 'POST',
@@ -118,5 +119,46 @@ export async function getMeApi() {
 export async function logoutApi() {
   return apiRequest('/auth/logout', {
     method: 'POST',
+  });
+}
+
+// Admin Employee Management API
+export async function getEmployeesApi(search = '') {
+  const trimmed = search.trim();
+  const query = trimmed ? `?search=${encodeURIComponent(trimmed)}` : '';
+  return apiRequest(`/employees${query}`, {
+    method: 'GET',
+  });
+}
+
+export async function getEmployeeByIdApi(id) {
+  return apiRequest(`/employees/${encodeURIComponent(id)}`, {
+    method: 'GET',
+  });
+}
+
+export async function createEmployeeApi(payload) {
+  return apiRequest('/employees', {
+    method: 'POST',
+    body: payload,
+  });
+}
+
+export async function updateEmployeeApi(id, payload) {
+  return apiRequest(`/employees/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    body: payload,
+  });
+}
+
+export async function deactivateEmployeeApi(id) {
+  return apiRequest(`/employees/${encodeURIComponent(id)}/deactivate`, {
+    method: 'PATCH',
+  });
+}
+
+export async function reactivateEmployeeApi(id) {
+  return apiRequest(`/employees/${encodeURIComponent(id)}/reactivate`, {
+    method: 'PATCH',
   });
 }
