@@ -228,5 +228,5 @@ Fill in your local/deployed test credentials below before submission:
 
 | Role | Employee ID | Email | Password | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **Admin** | `ADM001` | `<your-admin-email@lesstaxi.com>` | `<your-admin-password>` | Created via `npm run seed` |
-| **Employee** | `EMP001` | `<your-employee-email@lesstaxi.com>` | `<your-employee-password>` | Created via Admin → Employees (must change temporary password on first login) |
+| **Admin** | `ADM001` | `<admin@lesstaxi.com>` | `<Admin@123>` | Created via `npm run seed` |
+| **Employee** | `EMP001` | `<nimal@lesstaxi.com>` | `<AhdzX5$Z@_.FEFi>` | Created via Admin → Employees (must change temporary password on first login) |
