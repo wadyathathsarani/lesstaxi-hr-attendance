@@ -162,3 +162,30 @@ export async function reactivateEmployeeApi(id) {
     method: 'PATCH',
   });
 }
+
+// Employee Attendance API
+export async function checkInApi() {
+  return apiRequest('/attendance/check-in', {
+    method: 'POST',
+  });
+}
+
+export async function checkOutApi() {
+  return apiRequest('/attendance/check-out', {
+    method: 'POST',
+  });
+}
+
+export async function getTodayAttendanceApi() {
+  return apiRequest('/attendance/today', {
+    method: 'GET',
+  });
+}
+
+export async function getAttendanceHistoryApi(month = '') {
+  const trimmed = month.trim();
+  const query = trimmed ? `?month=${encodeURIComponent(trimmed)}` : '';
+  return apiRequest(`/attendance/history${query}`, {
+    method: 'GET',
+  });
+}
