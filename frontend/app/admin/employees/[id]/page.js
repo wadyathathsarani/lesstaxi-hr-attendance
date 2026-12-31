@@ -11,6 +11,7 @@ import {
   Building2,
   Calendar,
   CheckCircle2,
+  FileBarChart2,
   KeyRound,
   Loader2,
   Mail,
@@ -223,6 +224,14 @@ export default function EmployeeProfilePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href={`/admin/reports?employeeId=${employee._id}`}
+              className="inline-flex items-center gap-2 rounded-xl bg-white/15 border border-white/25 backdrop-blur-md px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/25 shadow-sm transition"
+            >
+              <FileBarChart2 className="h-4 w-4 text-amber-300" />
+              Attendance Report
+            </Link>
+
             <button
               type="button"
               onClick={() => setEditOpen(true)}

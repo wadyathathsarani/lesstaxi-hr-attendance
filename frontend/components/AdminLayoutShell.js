@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  FileBarChart2,
   KeyRound,
   LayoutDashboard,
   LogOut,
@@ -25,6 +26,12 @@ const NAV_ITEMS = [
     label: 'Employees',
     href: '/admin/employees',
     icon: Users,
+    exact: false,
+  },
+  {
+    label: 'Attendance Reports',
+    href: '/admin/reports',
+    icon: FileBarChart2,
     exact: false,
   },
 ];
@@ -57,7 +64,7 @@ export default function AdminLayoutShell({ children }) {
   return (
     <div className="min-h-screen bg-dashboard-canvas flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white/90 backdrop-blur-md border-r border-slate-200/80 shadow-[4px_0_24px_rgba(15,23,42,0.03)] z-20">
+      <aside className="print:hidden hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white/90 backdrop-blur-md border-r border-slate-200/80 shadow-[4px_0_24px_rgba(15,23,42,0.03)] z-20">
         {/* Brand */}
         <div className="h-16 px-5 flex items-center gap-3 border-b border-slate-100">
           <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-blue-600 via-sky-600 to-teal-500 text-white flex items-center justify-center font-bold text-xs tracking-tight shadow-sm shadow-blue-600/20">
@@ -137,7 +144,7 @@ export default function AdminLayoutShell({ children }) {
       </aside>
 
       {/* Mobile Top Header */}
-      <header className="lg:hidden bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+      <header className="print:hidden lg:hidden bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
         <div className="px-4 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-blue-600 via-sky-600 to-teal-500 text-white flex items-center justify-center font-bold text-xs shadow-sm">
@@ -213,9 +220,9 @@ export default function AdminLayoutShell({ children }) {
       </header>
 
       {/* Main Content Area */}
-      <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <div className="flex-1 lg:pl-64 print:pl-0 flex flex-col min-w-0">
         {/* Desktop subtle top bar */}
-        <div className="hidden lg:flex h-16 px-8 items-center justify-between bg-white/70 backdrop-blur-md border-b border-slate-200/70 sticky top-0 z-10">
+        <div className="print:hidden hidden lg:flex h-16 px-8 items-center justify-between bg-white/70 backdrop-blur-md border-b border-slate-200/70 sticky top-0 z-10">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
             <span className="h-2 w-2 rounded-full bg-teal-500" />
             <span>LessTaxi Mini HR &amp; Attendance System</span>

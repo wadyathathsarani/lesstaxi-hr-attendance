@@ -7,6 +7,7 @@ import {
   BadgeCheck,
   Briefcase,
   Building2,
+  FileBarChart2,
   Mail,
   Phone,
   User,
@@ -219,45 +220,60 @@ export default function AdminDashboardPage() {
           </dl>
         </section>
 
-        {/* Employee Management Shortcut & Roadmap */}
+        {/* Admin Workspace Quick Links */}
         <section className="lg:col-span-2 bg-white/90 backdrop-blur-sm rounded-2xl border border-white shadow-[0_6px_24px_rgba(15,23,42,0.05)] p-6 flex flex-col justify-between">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-200/80 px-3 py-1 text-xs font-semibold text-teal-800">
               <span className="h-2 w-2 rounded-full bg-teal-500 animate-pulse" />
-              Employee Management Active
+              All HR Modules Active
             </div>
             <h2 className="mt-4 text-lg font-bold text-slate-900">
               Admin HR Workspace
             </h2>
             <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              Add new employees with temporary passwords, search and inspect
-              profiles, update employee records, and deactivate or reactivate
-              accounts as needed.
+              Manage employee accounts, onboard new hires with temporary
+              credentials, and generate monthly attendance breakdown reports for
+              any employee.
             </p>
 
-            <div className="mt-5">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link
                 href="/admin/employees"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-sky-600 to-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-600/20 hover:from-blue-700 hover:via-sky-700 hover:to-teal-700 transition"
+                className="group rounded-2xl border border-slate-200/80 border-l-4 border-l-blue-500 bg-blue-50/40 hover:bg-blue-50/80 p-5 transition-all"
               >
-                <Users className="h-4 w-4" />
-                Manage Employees
-                <ArrowRight className="h-4 w-4" />
+                <div className="flex items-center justify-between">
+                  <span className="h-10 w-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
+                    <Users className="h-5 w-5" />
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-blue-600 group-hover:translate-x-0.5 transition-transform" />
+                </div>
+                <h3 className="mt-4 text-sm font-bold text-slate-900">
+                  Employee Management
+                </h3>
+                <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                  Add, search, view, edit, and deactivate or reactivate employee
+                  accounts.
+                </p>
               </Link>
-            </div>
 
-            <div className="mt-6 pt-5 border-t border-slate-100">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                Upcoming Modules
-              </p>
-              <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <li className="rounded-xl border border-slate-200/70 border-l-4 border-l-amber-500 bg-amber-50/40 px-4 py-3 text-sm font-medium text-slate-700">
-                  Daily Attendance Overview (Task 3)
-                </li>
-                <li className="rounded-xl border border-slate-200/70 border-l-4 border-l-indigo-500 bg-indigo-50/40 px-4 py-3 text-sm font-medium text-slate-700">
-                  Attendance Reports &amp; Analytics (Task 4)
-                </li>
-              </ul>
+              <Link
+                href="/admin/reports"
+                className="group rounded-2xl border border-slate-200/80 border-l-4 border-l-teal-500 bg-teal-50/40 hover:bg-teal-50/80 p-5 transition-all"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="h-10 w-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm">
+                    <FileBarChart2 className="h-5 w-5" />
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-teal-600 group-hover:translate-x-0.5 transition-transform" />
+                </div>
+                <h3 className="mt-4 text-sm font-bold text-slate-900">
+                  Attendance Reports
+                </h3>
+                <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                  Generate monthly daily-breakdown attendance reports and review
+                  total hours worked.
+                </p>
+              </Link>
             </div>
           </div>
 

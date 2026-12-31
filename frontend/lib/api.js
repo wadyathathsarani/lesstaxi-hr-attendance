@@ -189,3 +189,14 @@ export async function getAttendanceHistoryApi(month = '') {
     method: 'GET',
   });
 }
+
+// Admin Attendance Reports API
+export async function getAttendanceReportApi(employeeId, month) {
+  const params = new URLSearchParams({
+    employeeId: String(employeeId || '').trim(),
+    month: String(month || '').trim(),
+  });
+  return apiRequest(`/reports/attendance?${params.toString()}`, {
+    method: 'GET',
+  });
+}
